@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dice Decides</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .scroll-letter {
+            position: fixed;
+            font-size: 160px;
+            font-weight: bold;
+            color: aqua;
+            left: 50%;
+            top: -200px;
+            transform: translateX(-50%);
+            z-index: 0;
+            animation: scrollA 1.2s linear infinite;
+            user-select: none;
+        }
+        .scroll-letter-n {
+            position: fixed;
+            font-size: 160px;
+            font-weight: bold;
+            color: white;
+            left: 50%;
+            bottom: -200px;
+            transform: translateX(-50%);
+            z-index: 0;
+            animation: scrollN 1.2s linear infinite;
+            user-select: none;
+        }
+        @keyframes scrollA {
+            0% { top: -200px; }
+            100% { top: 100vh; }
+        }
+        @keyframes scrollN {
+            0% { bottom: -200px; }
+            100% { bottom: 100vh; }
+        }
+
+        @keyframes scrollA {
+            0% { top: -200px; }
+            100% { top: 100vh; }
+        }
+        @keyframes scrollN {
+            0% { bottom: -200px; }
+            100% { bottom: 100vh; }
+        }
+
+        @keyframes scrollA {
+            0% { top: -200px; }
+            100% { top: 100vh; }
+        }
+        @keyframes scrollN {
+            0% { bottom: -200px; }
+            100% { bottom: 100vh; }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center justify-center" style="background: linear-gradient(135deg, #60a5fa 0%, #fde68a 50%, #34d399 100%);">
+    <span class="scroll-letter">A</span>
+    <span class="scroll-letter-n">N</span>
+    <div class="bg-white bg-opacity-80 rounded-lg shadow-lg p-8 text-center w-[420px] mx-auto relative z-10">
+        <h1 class="text-4xl font-bold text-blue-700 mb-6">The Dice Decides</h1>
+        <button id="winnerBtn" class="px-6 py-3 bg-pink-500 text-white font-semibold rounded-lg shadow hover:bg-pink-600 transition mb-4">Winner</button>
+        <input id="winnerInput" type="text" placeholder="Enter winner: A or N" class="w-full px-4 py-2 mb-4 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style="display:none;" />
+        <div id="winnerResult" class="mt-6 text-2xl text-green-600 font-bold"></div>
+    </div>
+    <script>
+        const winnerBtn = document.getElementById('winnerBtn');
+        const winnerInput = document.getElementById('winnerInput');
+        const winnerResult = document.getElementById('winnerResult');
+        winnerBtn.addEventListener('click', function() {
+            winnerInput.style.display = 'block';
+            winnerInput.focus();
+            winnerBtn.disabled = true;
+        });
+        winnerInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const val = winnerInput.value.trim().toUpperCase();
+                if (val === 'A' || val === 'N') {
+                    winnerResult.textContent = `🎉 The Winner is: ${val}! 🎉`;
+                    winnerInput.style.display = 'none';
+                } else {
+                    winnerResult.textContent = '';
+                }
+            }
+        });
+    </script>
+                    <div className="bg-white bg-opacity-80 rounded-lg shadow-lg p-8 text-center w-[420px] mx-auto relative z-10">
+                        <h1 className="text-4xl font-bold text-blue-700 mb-6">The Dice Decides</h1>
+                        <button
+                            className="px-6 py-3 bg-pink-500 text-white font-semibold rounded-lg shadow hover:bg-pink-600 transition mb-4"
+                            onClick={startRoll}
+                            disabled={showRoll || rollDone}
+                        >
+                            Winner
+                        </button>
+                        {rollDone && !winner && (
+                            <input
+                                type="text"
+                                placeholder="Enter winner: A or N"
+                                value={hiddenInput}
+                                onChange={e => setHiddenInput(e.target.value.toUpperCase())}
+                                className="w-full px-4 py-2 mb-4 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                style={{opacity:0.01,position:'absolute',left:'-9999px'}}
+                                autoFocus
+                                onKeyDown={e => {
+                                    if (e.key === 'Enter') revealWinner();
+                                }}
+                            />
+                        )}
+                        {winner && <div className="mt-6 text-2xl text-green-600 font-bold">{winner}</div>}
+                    </div>
+                </>
+            );
+        }
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

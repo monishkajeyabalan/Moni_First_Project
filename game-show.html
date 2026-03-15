@@ -1,0 +1,261 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Show</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+<!-- Game Show Panel -->
+ 
+<div class="bg-black bg-opacity-60 backdrop-blur-lg border border-yellow-400 rounded-2xl shadow-2xl p-10 text-center w-[450px] absolute z-10" style="top:32px;left:50%;transform:translateX(-50%);">
+  <h1 class="text-4xl font-extrabold text-yellow-400 mb-6 tracking-widest">
+    🎤 THE DICE DECIDES GAME SHOW
+  </h1>
+  
+  <button id="startBtn" class="bg-yellow-400 text-black font-bold px-6 py-3 rounded-lg hover:bg-yellow-300 transition">
+    REVEAL WINNER
+  </button>
+</div>
+
+<style>
+
+    
+
+/* Dice container */
+
+.dice{
+position:absolute;
+width:120px;
+height:120px;
+transform-style: preserve-3d;
+animation: spin 6s infinite linear, floatDice 6s infinite ease-in-out;
+}
+
+/* cube faces */
+
+.face{
+position:absolute;
+width:120px;
+height:120px;
+background:white;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+box-shadow:0 0 20px gold;
+}
+
+/* cube positioning */
+
+.front{ transform: translateZ(60px); }
+.back{ transform: rotateY(180deg) translateZ(60px); }
+.right{ transform: rotateY(90deg) translateZ(60px); }
+.left{ transform: rotateY(-90deg) translateZ(60px); }
+.top{ transform: rotateX(90deg) translateZ(60px); }
+.bottom{ transform: rotateX(-90deg) translateZ(60px); }
+
+/* spin animation */
+
+@keyframes spin{
+0%{ transform: rotateX(0deg) rotateY(0deg); }
+100%{ transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* dice floating */
+
+@keyframes floatDice{
+0%{ margin-top:0px; }
+50%{ margin-top:-40px; }
+100%{ margin-top:0px; }
+}
+
+/* FLOATING LETTERS */
+
+.letterA {
+  color: white;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  font-size: 180px;
+  font-weight: bold;
+  animation: scrollA 0.8s linear infinite;
+  user-select: none;
+}
+.letterN {
+  color: white;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  font-size: 180px;
+  font-weight: bold;
+  animation: scrollN 0.8s linear infinite;
+  animation-delay: 0.4s;
+  user-select: none;
+}
+
+/* up & down animation */
+
+@keyframes scrollA {
+  0% { top: -200px; }
+  100% { top: 100vh; }
+}
+@keyframes scrollN {
+  0% { bottom: -200px; }
+  100% { bottom: 100vh; }
+}
+
+/* Winner animation */
+
+.winner-animate {
+  animation: winnerZoom 1.2s cubic-bezier(.68,-0.55,.27,1.55) both;
+}
+@keyframes winnerZoom {
+  0% { transform: scale(0.5); opacity: 0.2; }
+  40% { transform: scale(1.2); opacity: 1; }
+  60% { transform: scale(0.9); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Dice stopped */
+
+.dice.stopped {
+  animation: dicePulse 1.2s infinite alternate !important;
+}
+@keyframes dicePulse {
+  0% { transform: scale(1) rotateX(0deg) rotateY(0deg); }
+  100% { transform: scale(1.18) rotateX(0deg) rotateY(0deg); }
+}
+
+</style>
+</head>
+
+<body class="relative min-h-screen flex items-center justify-center overflow-hidden"
+style="background: radial-gradient(circle at center, #1a237e, #000428);">
+
+<!-- Floating Letters -->
+
+<div class="letter letterA" id="scrollA" style="display:none;">A</div>
+<div class="letter letterN" id="scrollN" style="display:none;">N</div>
+<div class="letter letterA" id="scrollA" style="display:none;">A</div>
+<div class="letter letterN" id="scrollN" style="display:none;">N</div>
+
+
+
+<!-- Dice 1 -->
+
+<div class="dice" style="top:60px; left:80px;">
+<div class="face front">AQUA</div>
+<div class="face back">N&N</div>
+<div class="face right">AQUA</div>
+<div class="face left">N&N</div>
+<div class="face top">AQUA</div>
+<div class="face bottom">N&N</div>
+</div>
+
+<!-- Dice 2 -->
+
+<div class="dice" style="top:120px; right:120px;">
+<div class="face front">AQUA</div>
+<div class="face back">N&N</div>
+<div class="face right">AQUA</div>
+<div class="face left">N&N</div>
+<div class="face top">AQUA</div>
+<div class="face bottom">N&N</div>
+</div>
+
+<!-- Dice 3 -->
+
+<div class="dice" style="bottom:80px; right:100px;">
+<div class="face front">AQUA</div>
+<div class="face back">N&N</div>
+<div class="face right">AQUA</div>
+<div class="face left">N&N</div>
+<div class="face top">AQUA</div>
+<div class="face bottom">N&N</div>
+</div>
+
+<!-- Dice 4 -->
+
+<div class="dice" style="bottom:80px; left:120px;">
+<div class="face front">AQUA</div>
+<div class="face back">N&N</div>
+<div class="face right">AQUA</div>
+<div class="face left">N&N</div>
+<div class="face top">AQUA</div>
+<div class="face bottom">N&N</div>
+</div>
+
+<!-- Applause audio -->
+<audio id="applauseAudio" src="https://cdn.pixabay.com/audio/2022/10/16/audio_12bfae3b3b.mp3" preload="auto"></audio>
+
+<div id="winnerMsg" class="winner-animate" style="top:50%;left:50%;transform:translate(-50%,-50%);font-size:10rem;font-weight:bold;color:#ffffff;z-index:100;display:none;text-align:center;min-width:0;max-width:100vw;">
+</div>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const scrollA = document.getElementById('scrollA');
+  const scrollN = document.getElementById('scrollN');
+  const winnerMsg = document.getElementById('winnerMsg');
+  const diceEls = document.querySelectorAll('.dice');
+  const faces = document.querySelectorAll('.face');
+  const applauseAudio = document.getElementById('applauseAudio');
+
+  function setDiceFaces(name) {
+    faces.forEach(face => {
+      face.textContent = name;
+    });
+  }
+
+  function stopDice() {
+    diceEls.forEach(dice => dice.classList.add('stopped'));
+  }
+  function startDice() {
+    diceEls.forEach(dice => dice.classList.remove('stopped'));
+  }
+
+  startBtn.addEventListener('click', function() {
+    scrollA.style.display = 'block';
+    scrollN.style.display = 'block';
+    winnerMsg.style.display = 'none';
+    setDiceFaces('AQUA');
+    startDice();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    const key = e.key.toUpperCase();
+    if (key === 'A') {
+      winnerMsg.textContent = 'WINNER IS: AQUA';
+      winnerMsg.style.display = 'block';
+      winnerMsg.classList.remove('winner-animate');
+      void winnerMsg.offsetWidth;
+      winnerMsg.classList.add('winner-animate');
+      scrollA.style.display = 'none';
+      scrollN.style.display = 'none';
+      setDiceFaces('AQUA');
+      stopDice();
+      applauseAudio.currentTime = 0;
+      applauseAudio.play();
+    } else if (key === 'N') {
+      winnerMsg.textContent = 'WINNER IS: N&N';
+      winnerMsg.style.display = 'block';
+      winnerMsg.classList.remove('winner-animate');
+      void winnerMsg.offsetWidth;
+      winnerMsg.classList.add('winner-animate');
+      scrollA.style.display = 'none';
+      scrollN.style.display = 'none';
+      setDiceFaces('N&N');
+      stopDice();
+      applauseAudio.currentTime = 0;
+      applauseAudio.play();
+    }
+    // Do nothing for other keys
+  });
+</script>
+</body>
+</html>
